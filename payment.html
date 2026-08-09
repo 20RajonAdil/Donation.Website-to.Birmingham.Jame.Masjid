@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate — Birmingham Jame Masjid</title>
+<meta name="description" content="Support Birmingham Jame Masjid securely. Choose a cause, an amount, and how often you'd like to give.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+<header class="pay-header">
+  <a href="index.html" class="pay-logo">
+    <span class="pay-logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 5 8v3h14V8l-7-6Zm-7 11v9h14v-9M9 22v-6h6v6"/></svg>
+    </span>
+    <span>
+      Birmingham Jame Masjid
+      <small>Secure Donation</small>
+    </span>
+  </a>
+  <a href="index.html" class="pay-close" aria-label="Back to website">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </a>
+</header>
+
+<main class="pay-wrap">
+
+  <ol class="pay-steps" id="payStepsNav" aria-label="Donation steps">
+    <li data-step="cause" class="active">1<span>Cause</span></li>
+    <li data-step="amount">2<span>Amount</span></li>
+    <li data-step="giftaid">3<span>Gift Aid</span></li>
+    <li data-step="details">4<span>Your Details</span></li>
+    <li data-step="checkout">5<span>Checkout</span></li>
+  </ol>
+
+  <!-- ============ STEP 1 — CAUSE ============ -->
+  <section class="pay-step" data-step="cause">
+    <div class="pay-step-head">
+      <span class="eyebrow">Step 1 of 5</span>
+      <h1>Choose what you'd like to support</h1>
+      <p>Every donation, however small, makes a real difference to our community.</p>
+    </div>
+    <div class="cause-grid" id="causeGrid"><!-- injected by payment.js --></div>
+  </section>
+
+  <!-- ============ STEP 2 — AMOUNT & FREQUENCY ============ -->
+  <section class="pay-step" data-step="amount" hidden>
+    <div class="pay-step-head">
+      <span class="eyebrow">Step 2 of 5</span>
+      <h1 id="amountCauseTitle">Choose your donation amount</h1>
+      <p id="amountCauseDesc"></p>
+    </div>
+
+    <div class="pay-card">
+      <span class="pay-label">Amount</span>
+      <div class="amt-grid" id="amtGrid"></div>
+      <div class="amt-custom">
+        <span>£</span>
+        <input type="number" min="1" step="1" inputmode="decimal" id="customAmount" placeholder="Other amount" aria-label="Custom donation amount in pounds">
+      </div>
+
+      <span class="pay-label" id="freqLabel">How often?</span>
+      <div class="freq-toggle" id="freqToggle"></div>
+    </div>
+
+    <div class="pay-step-actions">
+      <button type="button" class="btn btn-line" data-back>← Back</button>
+      <button type="button" class="btn btn-gold" id="amountNextBtn" data-next>Donate £10 One-Time</button>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3 — GIFT AID ============ -->
+  <section class="pay-step" data-step="giftaid" hidden>
+    <div class="pay-step-head">
+      <span class="eyebrow">Step 3 of 5</span>
+      <h1>Would you like to Gift Aid this donation?</h1>
+      <p>If you're a UK taxpayer, Gift Aid adds 25p to every £1 you give — at no extra cost to you.</p>
+    </div>
+
+    <div class="giftaid-choice">
+      <button type="button" class="ga-option" id="gaYes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>Yes, Gift Aid it</span>
+        <small>I'm a UK taxpayer</small>
+      </button>
+      <button type="button" class="ga-option" id="gaNo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        <span>No thanks</span>
+        <small>Continue without Gift Aid</small>
+      </button>
+    </div>
+
+    <div class="ga-declaration" id="gaDeclaration" hidden>
+      <h3>Gift Aid Declaration</h3>
+      <p>I confirm I am a UK taxpayer and understand that if I pay less Income Tax and/or Capital Gains Tax in the current tax year than the amount of Gift Aid claimed on all my donations, it is my responsibility to pay any difference. I want Birmingham Jame Masjid to treat this donation, and any future donations I make, as Gift Aid donations until I notify them otherwise.</p>
+    </div>
+
+    <div class="pay-step-actions">
+      <button type="button" class="btn btn-line" data-back>← Back</button>
+      <button type="button" class="btn btn-gold" id="giftaidNextBtn" data-next disabled>Continue</button>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4 — DONOR DETAILS ============ -->
+  <section class="pay-step" data-step="details" hidden>
+    <div class="pay-step-head">
+      <span class="eyebrow">Step 4 of 5</span>
+      <h1 id="detailsTitle">Your details</h1>
+      <p id="detailsSub">Just enough to send you a receipt.</p>
+    </div>
+
+    <form class="pay-card donor-form" id="donorForm" novalidate>
+      <div class="ff-row ga-only" hidden>
+        <label for="dTitle">Title</label>
+        <select id="dTitle" name="title">
+          <option value="">Select</option>
+          <option>Mr</option><option>Mrs</option><option>Miss</option><option>Ms</option><option>Dr</option><option>Other</option>
+        </select>
+      </div>
+      <div class="ff-row-pair">
+        <div class="ff-row">
+          <label for="dFirst">First Name</label>
+          <input type="text" id="dFirst" name="firstName" autocomplete="given-name" required>
+        </div>
+        <div class="ff-row">
+          <label for="dLast">Last Name</label>
+          <input type="text" id="dLast" name="lastName" autocomplete="family-name" required>
+        </div>
+      </div>
+      <div class="ff-row">
+        <label for="dEmail">Email Address</label>
+        <input type="email" id="dEmail" name="email" autocomplete="email" required>
+      </div>
+      <div class="ff-row ga-only" hidden>
+        <label for="dPhone">Phone Number</label>
+        <input type="tel" id="dPhone" name="phone" autocomplete="tel">
+      </div>
+      <div class="ff-row ga-only" hidden>
+        <label for="dAddress">Address</label>
+        <input type="text" id="dAddress" name="address" autocomplete="address-line1">
+      </div>
+      <div class="ff-row-pair ga-only" hidden>
+        <div class="ff-row">
+          <label for="dHouseNo">House Number</label>
+          <input type="text" id="dHouseNo" name="houseNumber" autocomplete="address-line2">
+        </div>
+        <div class="ff-row">
+          <label for="dPostcode">Postcode</label>
+          <input type="text" id="dPostcode" name="postcode" autocomplete="postal-code">
+        </div>
+      </div>
+    </form>
+
+    <div class="pay-step-actions">
+      <button type="button" class="btn btn-line" data-back>← Back</button>
+      <button type="button" class="btn btn-gold" id="detailsNextBtn" data-next>Review &amp; Checkout</button>
+    </div>
+  </section>
+
+  <!-- ============ STEP 5 — CHECKOUT ============ -->
+  <section class="pay-step" data-step="checkout" hidden>
+    <div class="pay-step-head">
+      <span class="eyebrow">Step 5 of 5</span>
+      <h1>Review &amp; confirm</h1>
+      <p>You'll be taken to our payment provider's secure page to complete your donation.</p>
+    </div>
+
+    <div class="pay-card checkout-summary" id="checkoutSummary"></div>
+
+    <div class="trust-row">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 5 5v6c0 5 3 8 7 9 4-1 7-4 7-9V5l-7-3Z"/></svg> Secure Payment</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> SSL Protected</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 5 5v6c0 5 3 8 7 9 4-1 7-4 7-9V5l-7-3Z"/><path d="m9.5 12 2 2 3-4"/></svg> Encrypted Checkout</span>
+    </div>
+
+    <div class="pay-step-actions">
+      <button type="button" class="btn btn-line" data-back>← Back</button>
+      <button type="button" class="btn btn-gold" id="checkoutSubmitBtn">Proceed to Secure Payment</button>
+    </div>
+
+    <div id="checkoutFallback" class="checkout-fallback" hidden></div>
+    <p class="pay-note">Payments are processed securely by <span id="providerNameNote">our payment provider</span>. Birmingham Jame Masjid never sees or stores your card details.</p>
+  </section>
+
+</main>
+
+<footer class="pay-footer">
+  <p>Birmingham Jame Masjid &middot; Trinity Road, Handsworth, Birmingham &middot; <a href="mailto:enquiry@birminghamjamemasjid.org.uk">enquiry@birminghamjamemasjid.org.uk</a></p>
+</footer>
+
+<script src="payment-config.js"></script>
+<script src="payment-service.js"></script>
+<script src="payment.js"></script>
+</body>
+</html>

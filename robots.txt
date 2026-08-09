@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /payment.html
+
+Sitemap: https://www.birminghamjamemasjid.org.uk/sitemap.xml
